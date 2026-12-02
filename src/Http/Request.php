@@ -78,13 +78,9 @@ class Request implements RequestInterface
      */
     public function previous()
     {
-        $previous = container('session')->get('_sigma_previous_url_');
-
-        if (!$previous && isset($_SERVER['HTTP_REFERER'])) {
-            $previous = $_SERVER['HTTP_REFERER'];
-        }
-
-        return $previous ?: $this->current();
+        return isset($_SERVER['HTTP_REFERER']) ?
+            $_SERVER['HTTP_REFERER'] :
+            $this->current();
     }
 
     /**

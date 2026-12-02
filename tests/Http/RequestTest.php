@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 use PHPUnit\Framework\TestCase;
 
@@ -49,7 +49,7 @@ class RequestTest extends TestCase
 
         $this->assertEquals('world', $this->request->get('hello'));
     }
-    
+
     /**
      * Test returns null if key not found in GET request.
      *
@@ -87,7 +87,7 @@ class RequestTest extends TestCase
 
         $this->assertEquals('world', $this->request->post('hello'));
     }
-    
+
     /**
      * Test returns null if key not found in POST request.
      *
@@ -143,7 +143,7 @@ class RequestTest extends TestCase
 
         $this->assertIsArray($this->request->files('file1'));
     }
-    
+
     /**
      * Test returns null if key not found in FILES request.
      *
@@ -153,7 +153,7 @@ class RequestTest extends TestCase
     {
         $this->assertNull($this->request->files('hello'));
     }
-    
+
     /**
      * Test returns the current full URL.
      *
@@ -165,9 +165,9 @@ class RequestTest extends TestCase
         $_SERVER['HTTPS'] = 'on';
         $_SERVER['HTTP_HOST'] = 'example.com';
         $_SERVER['REQUEST_URI'] = 'api/v1/user?name=ahmed';
-        
+
         $this->assertEquals(
-            'https://example.com/api/v1/user?name=ahmed', 
+            'https://example.com/api/v1/user?name=ahmed',
             $this->request->current()
         );
     }
@@ -180,10 +180,10 @@ class RequestTest extends TestCase
     public function testReturnsTheCurrentHttpMethod()
     {
         $_SERVER['REQUEST_METHOD'] = 'DELETE';
-        
+
         $this->assertEquals('DELETE', $this->request->method());
     }
-    
+
     /**
      * Test returns the request headers.
      *
@@ -194,7 +194,7 @@ class RequestTest extends TestCase
         if (isset($_SERVER['HTTP_HOST'])) {
             unset($_SERVER['HTTP_HOST']);
         }
-        
+
         $_SERVER['HTTP_MY_CUSTOM_HEADER'] = '123';
 
         $this->assertEquals([
@@ -203,23 +203,6 @@ class RequestTest extends TestCase
     }
 
     /**
-     * Test returns the previous URL.
-     *
-     * @return void
-     */
-    public function testReturnsThePreviousUrl()
-    {
-        $_SESSION['_sigma_previous_url_'] = 'http://example.com/products';
-
-        $this->assertEquals(
-            'http://example.com/products',
-            $this->request->previous()
-        );
-
-        unset($_SESSION['_sigma_previous_url_']);
-    }
-    
-    /**
      * Test returns the previous URL using referer.
      *
      * @return void
@@ -227,17 +210,17 @@ class RequestTest extends TestCase
     public function testReturnsThePreviousUrlUsingReferer()
     {
         $_SERVER['HTTP_REFERER'] = 'http://example.com/posts';
-        
+
         $this->assertEquals(
-            'http://example.com/posts', 
+            'http://example.com/posts',
             $this->request->previous()
         );
 
         unset($_SERVER['HTTP_REFERER']);
     }
-    
+
     /**
-     * Test returns the current URL as previous URL , if neither the stored 
+     * Test returns the current URL as previous URL , if neither the stored
      * session nor the referer worked.
      *
      * @return void
@@ -247,9 +230,9 @@ class RequestTest extends TestCase
         $_SERVER['HTTPS'] = false;
         $_SERVER['HTTP_HOST'] = 'example.com';
         $_SERVER['REQUEST_URI'] = 'test';
-        
+
         $this->assertEquals(
-            'http://example.com/test', 
+            'http://example.com/test',
             $this->request->previous()
         );
     }
@@ -263,7 +246,7 @@ class RequestTest extends TestCase
     {
         $_SERVER['HTTP_HOST'] = 'example.com';
         $_SERVER['SERVER_PORT'] = '7070';
-        
+
         $this->assertEquals('7070', $this->request->port());
     }
 
@@ -278,10 +261,10 @@ class RequestTest extends TestCase
         $_SERVER['HTTPS'] = 'on';
         $_SERVER['HTTP_HOST'] = 'example.com';
         $_SERVER['REQUEST_URI'] = 'api/v1/user?name=ahmed';
-        
+
         $this->assertTrue($this->request->isSecure());
     }
-    
+
     /**
      * Test check if key exists.
      *
