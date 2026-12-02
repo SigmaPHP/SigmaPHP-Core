@@ -1,16 +1,20 @@
 <?php
 
-namespace App\Providers;
+namespace SigmaPHP\Core\Providers;
 
 use SigmaPHP\Container\Interfaces\ServiceProviderInterface;
 use SigmaPHP\Container\Container;
+use SigmaPHP\Filesystem\Filesystem;
 
-class $serviceProviderName implements ServiceProviderInterface
+/**
+ * Filesystem Service Provider Class
+ */
+class FilesystemServiceProvider implements ServiceProviderInterface
 {
     /**
-     * The boot method , will be called after all 
+     * The boot method , will be called after all
      * dependencies were defined in the container.
-     * 
+     *
      * @param Container $container
      * @return void
      */
@@ -21,12 +25,14 @@ class $serviceProviderName implements ServiceProviderInterface
 
     /**
      * Add a definition to the container.
-     * 
+     *
      * @param Container $container
      * @return void
      */
     public function register(Container $container)
     {
-        //
+        $container->set('filesystem', function (Container $container) {
+            return (new Filesystem());
+        });
     }
 }

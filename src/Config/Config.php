@@ -3,29 +3,26 @@
 namespace SigmaPHP\Core\Config;
 
 use SigmaPHP\Core\Interfaces\Config\ConfigInterface;
+use SigmaPHP\Collections\Collection;
+use SigmaPHP\Filesystem\Filesystem;
 
 /**
  * Config Class
  */
-class Config implements ConfigInterface
+class Config extends Collection implements ConfigInterface
 {
-    /**
-     * @var array $configs
-     */
-    private $configs;
-
     /**
      * Config Constructor
      */
-    public function __constructor()
+    public function __construct()
     {
-        $this->configs = [];
+        parent::__construct($this->load());
     }
 
     /**
-     * Get full path for file/folder , relevant to 
+     * Get full path for file/folder , relevant to
      * the framework base path (outside vendor).
-     * 
+     *
      * @param string $dis
      * @return string
      */
@@ -37,49 +34,37 @@ class Config implements ConfigInterface
             ))->getFileName()
         , 3);
 
-        return $basePath . '/' . $dis;
+        return concatPath($basePath, $dis);
     }
 
     /**
      * Load all config files.
-     * 
+     *
      * @return array
      */
     public function load()
     {
+        $configs = [];
+
         $path = self::getFullPath('config');
 
-        if ($handle = opendir($path)) {
-            while (($file = readdir($handle))) {
-                if (in_array($file, ['.', '..'])) continue;
-                $this->configs[str_replace('.php', '', $file)] = 
-                    require $path . '/' . $file;
-            }
-        
-            closedir($handle);
+        foreach ((new Filesystem())->list($path, true, true) as $file) {
+            $configs[str_replace('.php', '', basename($file))] = require $file;
         }
-    }
 
-    /**
-     * Get all config values.
-     * 
-     * @return array
-     */
-    public function getAll()
-    {
-        return $this->configs;
+        return $configs;
     }
 
     /**
      * Get config value , and support dot notation.
-     * 
+     *
      * @param string $key
      * @param string $default
      * @return mixed
      */
     public function get($key, $default = '')
     {
-        $value = $this->configs;
+        $value = $this->items;
 
         foreach (explode('.', $key) as $option) {
             $value = $value[$option] ?? null;
@@ -90,37 +75,70 @@ class Config implements ConfigInterface
 
     /**
      * Set config value.
-     * 
+     *
      * @param string $key
      * @param mixed $val
-     * @return bool
+     * @return $this
      */
     public function set($key, $val)
     {
-        return (bool) ($this->configs[$key] = $val);
+        $arr = &$this->items;
+
+        foreach (explode('.', $key) as $option) {
+            if (!array_key_exists($option, $arr)) {
+                $arr[$option] = [];
+            }
+
+            $arr = &$arr[$option];
+        }
+
+        $arr = $val;
+
+        return $this;
     }
 
     /**
      * Check if config value exists.
-     * 
+     *
      * @param string $key
      * @return bool
      */
     public function has($key)
     {
-        return (bool) $this->configs[$key];
+        $value = $this->items;
+
+        foreach (explode('.', $key) as $option) {
+            if (!array_key_exists($option, $value)) {
+                return false;
+            }
+
+            $value = $value[$option];
+        }
+
+        return true;
     }
 
     /**
      * Set errors display.
-     * 
+     *
      * @param string $env
      * @return bool
      */
     public function setErrorsDisplay($env)
-    {        
+    {
         ini_set('display_errors', ($env != 'production'));
         ini_set('display_startup_errors', ($env != 'production'));
         error_reporting(($env == 'production')? 0 : E_ALL);
+    }
+
+    /**
+     * Set timezone.
+     *
+     * @param string $timezoneId
+     * @return bool
+     */
+    public function setTimezone($timezoneId)
+    {
+        return date_default_timezone_set($timezoneId);
     }
 }

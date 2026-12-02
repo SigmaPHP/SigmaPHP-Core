@@ -99,13 +99,13 @@ class HelperTest extends TestCase
     }
 
     /**
-     * Test root_path function will return the current file path.
+     * Test rootPath function will return the current file path.
      *
      * @return void
      */
     public function testRootPathFunctionWillReturnTheCurrentFilePath()
     {
-        $this->assertEquals(__DIR__, root_path('tests/Helpers'));
+        $this->assertEquals(__DIR__, rootPath('tests/Helpers'));
     }
 
     /**
@@ -182,6 +182,13 @@ class HelperTest extends TestCase
     public function testCustomTemplateDirectives()
     {
         if (file_exists('templates/index.template.html')) {
+            // clear cache
+            foreach (glob('cache/*') as $cacheFile) {
+                if (file_exists($cacheFile)) {
+                    unlink($cacheFile);
+                }
+            }
+
             file_put_contents(
                 'templates/index.template.html',
                 '<h1>{% greeting("Omar") %}</h1>'
@@ -193,7 +200,7 @@ class HelperTest extends TestCase
         });
 
         $this->assertEquals(
-            '<h1> Hi, Omar </h1>',
+            '<h1>Hi, Omar</h1>',
             container('view')->render('index')
         );
     }
@@ -210,5 +217,31 @@ class HelperTest extends TestCase
         $expected = 'http://localhost';
 
         $this->assertEquals($expected, baseUrl());
+    }
+
+    /**
+     * Test concatenate paths.
+     *
+     * @return void
+     */
+    public function testConcatenatePaths()
+    {
+        $this->assertEquals(
+            'var/www/html/app',
+            concatPath('var', 'www', 'html', 'app')
+        );
+    }
+
+    /**
+     * Test create namespace.
+     *
+     * @return void
+     */
+    public function testCreateNamespace()
+    {
+        $this->assertEquals(
+            'Foo\Bar\Baz',
+            createNamespace('foo/bar/baz')
+        );
     }
 }

@@ -3,7 +3,7 @@
 use PHPUnit\Framework\TestCase;
 
 use SigmaPHP\Core\Http\File;
-use SigmaPHP\Core\Exceptions\FileNotFoundException;
+use SigmaPHP\Core\Exceptions\PathNotFoundException;
 use SigmaPHP\Core\Exceptions\InvalidArgumentException;
 
 /**
@@ -17,7 +17,7 @@ class FileTest extends TestCase
     private $file;
 
     /**
-     * @var array $testFile
+     * @var string $testFile
      */
     private $testFile;
 
@@ -80,19 +80,6 @@ class FileTest extends TestCase
     }
 
     /**
-     * Test throws exception if no path was provided to the file service.
-     *
-     * @runInSeparateProcess
-     * @return void
-     */
-    public function testThrowsExceptionIfNoPathWasProvidedToFileService()
-    {
-        $this->expectException(InvalidArgumentException::class);
-
-        $testFile = new File(null);
-    }
-
-    /**
      * Test throws exception if invalid path was provided to the file service.
      *
      * @runInSeparateProcess
@@ -113,7 +100,7 @@ class FileTest extends TestCase
      */
     public function testThrowsExceptionIfInvalidFileWasProvidedForSave()
     {
-        $this->expectException(FileNotFoundException::class);
+        $this->expectException(PathNotFoundException::class);
         $this->file->save([
             'name' => 'test.txt',
             'type' => 'text/plain',
@@ -155,7 +142,7 @@ class FileTest extends TestCase
      */
     public function testThrowsExceptionIfTryingToGetContentOfNonExistsFile()
     {
-        $this->expectException(FileNotFoundException::class);
+        $this->expectException(PathNotFoundException::class);
 
         $this->file->get('not_found');
     }

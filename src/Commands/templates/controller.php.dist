@@ -1,0 +1,10 @@
+<?php
+
+namespace $namespace;
+
+use SigmaPHP\Core\Controllers\BaseController;
+
+class $className extends BaseController
+{
+    //
+}
