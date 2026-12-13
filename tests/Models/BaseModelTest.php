@@ -131,10 +131,9 @@ class BaseModelTest extends TestCase
     /**
      * Test insert data.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testInsertData()
+    public function testInsertData(): void
     {
         // first : using the create method
         $testCreateModel = $this->model->create([
@@ -160,10 +159,9 @@ class BaseModelTest extends TestCase
     /**
      * Test update data.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testUpdateData()
+    public function testUpdateData(): void
     {
         $this->populateTestTable();
 
@@ -183,10 +181,9 @@ class BaseModelTest extends TestCase
     /**
      * Test delete data.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testDeleteData()
+    public function testDeleteData(): void
     {
         $this->populateTestTable();
 
@@ -205,10 +202,9 @@ class BaseModelTest extends TestCase
     /**
      * Test fetch all data.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testFetchAllData()
+    public function testFetchAllData(): void
     {
         $this->populateTestTable();
 
@@ -220,10 +216,9 @@ class BaseModelTest extends TestCase
     /**
      * Test find data by id.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testFindDataById()
+    public function testFindDataById(): void
     {
         $this->populateTestTable();
 
@@ -235,10 +230,9 @@ class BaseModelTest extends TestCase
     /**
      * Test find data by field.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testFindDataByField()
+    public function testFindDataByField(): void
     {
         $this->populateTestTable();
 
@@ -250,10 +244,9 @@ class BaseModelTest extends TestCase
     /**
      * Test query data.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testQueryData()
+    public function testQueryData(): void
     {
         $this->populateTestTable();
 

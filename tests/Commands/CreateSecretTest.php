@@ -11,10 +11,9 @@ class CreateSecretTest extends CommandTestCase
     /**
      * Test command execution.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testCommandExecution()
+    public function testCommandExecution(): void
     {
         // disable randomness
         mt_srand(1);

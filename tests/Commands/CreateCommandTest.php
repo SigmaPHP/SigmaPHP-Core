@@ -11,10 +11,9 @@ class CreateCommandTest extends CommandTestCase
     /**
      * Test command execution.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testCommandExecution()
+    public function testCommandExecution(): void
     {
         $targetPath = 'commands/FormatCommand.php';
 

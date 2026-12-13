@@ -11,10 +11,9 @@ class CreateControllerTest extends CommandTestCase
     /**
      * Test command execution.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testCommandExecution()
+    public function testCommandExecution(): void
     {
         $targetPath = 'controllers/UserController.php';
 
@@ -30,10 +29,9 @@ class CreateControllerTest extends CommandTestCase
     /**
      * Test controller won't be created if already exists.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testControllerWillNotBeCreatedIfAlreadyExists()
+    public function testControllerWillNotBeCreatedIfAlreadyExists(): void
     {
         $targetPath = 'controllers/UserController.php';
 

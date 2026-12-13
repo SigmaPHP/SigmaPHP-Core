@@ -11,10 +11,9 @@ class CreateViewTest extends CommandTestCase
     /**
      * Test command execution.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testCommandExecution()
+    public function testCommandExecution(): void
     {
         $targetPath = 'templates/users_table.template.html';
 
@@ -30,10 +29,9 @@ class CreateViewTest extends CommandTestCase
     /**
      * Test view won't be created if already exists.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testViewWillNotBeCreatedIfAlreadyExists()
+    public function testViewWillNotBeCreatedIfAlreadyExists(): void
     {
         $targetPath = 'templates/users_table.template.html';
 

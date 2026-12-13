@@ -22,6 +22,8 @@ class RequestTest extends TestCase
     public function setUp(): void
     {
         $this->request = new Request();
+
+        $_SERVER['SCRIPT_NAME'] = '/index.php';
     }
 
     /**

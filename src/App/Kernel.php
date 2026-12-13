@@ -39,7 +39,7 @@ class Kernel implements KernelInterface
         // register providers
         if (!file_exists(Config::getFullPath('config/providers.php'))) {
             throw new PathNotFoundException(
-                "The service providers config doesn't exists " .
+                "The service providers config doesn't exist " .
                 Config::getFullPath('config/providers.php')
             );
         }

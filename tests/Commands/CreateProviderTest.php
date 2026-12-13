@@ -11,10 +11,9 @@ class CreateProviderTest extends CommandTestCase
     /**
      * Test command execution.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testCommandExecution()
+    public function testCommandExecution(): void
     {
         $targetPath = 'providers/UserServiceProvider.php';
 
@@ -46,10 +45,9 @@ class CreateProviderTest extends CommandTestCase
     /**
      * Test provider won't be created if already exists.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testControllerWillNotBeCreatedIfAlreadyExists()
+    public function testControllerWillNotBeCreatedIfAlreadyExists(): void
     {
         $targetPath = 'providers/UserServiceProvider.php';
 

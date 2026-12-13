@@ -24,6 +24,7 @@ class CustomDirectivesTest extends TestCase
         $_SERVER['HTTPS'] = 'on';
         $_SERVER['HTTP_HOST'] = 'example.com';
         $_SERVER['REQUEST_URI'] = '';
+        $_SERVER['SCRIPT_NAME'] = '/index.php';
 
         $this->viewHandler = new ViewHandler('templates', '');
     }
@@ -31,10 +32,9 @@ class CustomDirectivesTest extends TestCase
     /**
      * Test "current" directive.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testCurrentDirective()
+    public function testCurrentDirective(): void
     {
         // fake url
         $_SERVER['REQUEST_URI'] = 'api/v1/user?name=ahmed';
@@ -57,10 +57,9 @@ class CustomDirectivesTest extends TestCase
     /**
      * Test "previous" directive.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testPreviousDirective()
+    public function testPreviousDirective(): void
     {
         $_SERVER['HTTP_REFERER'] = 'https://example.com/products';
 
@@ -80,10 +79,9 @@ class CustomDirectivesTest extends TestCase
     /**
      * Test "cookie" directive.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testCookieDirective()
+    public function testCookieDirective(): void
     {
         $_COOKIE['hello'] = 'world';
 
@@ -103,10 +101,9 @@ class CustomDirectivesTest extends TestCase
     /**
      * Test "session" directive.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testSessionDirective()
+    public function testSessionDirective(): void
     {
         @session_start();
         $_SESSION['hello'] = 'world';
@@ -129,10 +126,9 @@ class CustomDirectivesTest extends TestCase
     /**
      * Test "method" directive.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testMethodDirective()
+    public function testMethodDirective(): void
     {
         // update the template
         if (file_exists('templates/index.template.html')) {
@@ -152,10 +148,9 @@ class CustomDirectivesTest extends TestCase
     /**
      * Test "asset" directive.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testAssetDirective()
+    public function testAssetDirective(): void
     {
         // update the template
         if (file_exists('templates/index.template.html')) {

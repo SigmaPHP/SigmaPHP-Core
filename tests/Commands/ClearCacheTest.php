@@ -11,10 +11,9 @@ class ClearCacheTest extends CommandTestCase
     /**
      * Test command execution.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testCommandExecution()
+    public function testCommandExecution(): void
     {
         if (file_exists('cache/')) {
             file_put_contents(

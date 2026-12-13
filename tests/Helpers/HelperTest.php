@@ -116,6 +116,7 @@ class HelperTest extends TestCase
     public function testGenerateUrlFromPathUsingTheRouteName()
     {
         $_SERVER['HTTP_HOST'] = 'localhost';
+        $_SERVER['SCRIPT_NAME'] = '/index.php';
 
         $expected = 'http://localhost/test';
 
@@ -213,6 +214,7 @@ class HelperTest extends TestCase
     public function testGetBaseUrl()
     {
         $_SERVER['HTTP_HOST'] = 'localhost';
+        $_SERVER['SCRIPT_NAME'] = '/index.php';
 
         $expected = 'http://localhost';
 

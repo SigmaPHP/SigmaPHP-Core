@@ -88,10 +88,9 @@ class ResponseTest extends TestCase
     /**
      * Test http response.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testHttpResponse()
+    public function testHttpResponse(): void
     {
         $this->response->responseData('hello world');
         $this->expectOutputString('hello world');
@@ -100,10 +99,9 @@ class ResponseTest extends TestCase
     /**
      * Test response returns the content type.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testHttpResponseReturnsTheContentType()
+    public function testHttpResponseReturnsTheContentType(): void
     {
         ob_start();
 
@@ -120,10 +118,9 @@ class ResponseTest extends TestCase
     /**
      * Test response returns the status code.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testHttpResponseReturnsTheStatusCode()
+    public function testHttpResponseReturnsTheStatusCode(): void
     {
         ob_start();
 
@@ -137,10 +134,9 @@ class ResponseTest extends TestCase
     /**
      * Test json response.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testJsonResponse()
+    public function testJsonResponse(): void
     {
         $message = [
             'data' => 'hello world'
@@ -154,10 +150,9 @@ class ResponseTest extends TestCase
     /**
      * Test redirect.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testRedirect()
+    public function testRedirect(): void
     {
         ob_start();
 

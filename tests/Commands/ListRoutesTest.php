@@ -11,10 +11,9 @@ class ListRoutesTest extends CommandTestCase
     /**
      * Test command execution.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testCommandExecution()
+    public function testCommandExecution(): void
     {
         $command = $this->commandFactory(ListRoutes::class);
 

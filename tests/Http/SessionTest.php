@@ -27,10 +27,9 @@ class SessionTest extends TestCase
     /**
      * Test session is set.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testSessionIsSet()
+    public function testSessionIsSet(): void
     {
         $this->assertTrue($this->session->set('hello', 'world'));
     }
@@ -38,10 +37,9 @@ class SessionTest extends TestCase
     /**
      * Test throws exception if no name was provided to set session.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testThrowsExceptionIfNoNameWasProvidedToSetSession()
+    public function testThrowsExceptionIfNoNameWasProvidedToSetSession(): void
     {
         $this->expectException(\Exception::class);
         $this->session->set(null, 'world');
@@ -50,10 +48,9 @@ class SessionTest extends TestCase
     /**
      * Test throws exception if no value was provided to set session.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testThrowsExceptionIfNoValueWasProvidedToSetSession()
+    public function testThrowsExceptionIfNoValueWasProvidedToSetSession(): void
     {
         $this->expectException(\Exception::class);
         $this->session->set(null, 'world');
@@ -62,10 +59,9 @@ class SessionTest extends TestCase
     /**
      * Test get session.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testGetSession()
+    public function testGetSession(): void
     {
         @session_start();
         $_SESSION['hello'] = 'world';
@@ -76,10 +72,9 @@ class SessionTest extends TestCase
     /**
      * Test get session returns false if the name is null.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testGetSessionReturnsFalseIfTheNameIsNull()
+    public function testGetSessionReturnsFalseIfTheNameIsNull(): void
     {
         $this->assertFalse($this->session->get());
     }
@@ -87,10 +82,9 @@ class SessionTest extends TestCase
     /**
      * Test get session returns false if the session does not exist.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testGetSessionReturnsFalseIfTheSessionDoesNotExist()
+    public function testGetSessionReturnsFalseIfTheSessionDoesNotExist(): void
     {
         $this->assertFalse($this->session->get('foo'));
     }
@@ -98,10 +92,9 @@ class SessionTest extends TestCase
     /**
      * Test delete session.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testDeleteSession()
+    public function testDeleteSession(): void
     {
         @session_start();
         $_SESSION['hello'] = 'world';
@@ -112,10 +105,9 @@ class SessionTest extends TestCase
     /**
      * Test delete session returns false if the name is null.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testDeleteSessionReturnsFalseIfTheNameIsNull()
+    public function testDeleteSessionReturnsFalseIfTheNameIsNull(): void
     {
         $this->assertFalse($this->session->delete());
     }
@@ -123,10 +115,9 @@ class SessionTest extends TestCase
     /**
      * Test delete session returns false if the session does not exist.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testDeleteSessionReturnsFalseIfTheSessionDoesNotExist()
+    public function testDeleteSessionReturnsFalseIfSessionDoesNotExist(): void
     {
         $this->assertFalse($this->session->delete('foo'));
     }
@@ -134,10 +125,9 @@ class SessionTest extends TestCase
     /**
      * Test has session.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testHasSession()
+    public function testHasSession(): void
     {
         @session_start();
         $_SESSION['hello'] = 'world';

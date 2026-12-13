@@ -45,10 +45,9 @@ class FileTest extends TestCase
     /**
      * Test file is saved to storage.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testFileIsSavedToStorage()
+    public function testFileIsSavedToStorage(): void
     {
         $this->file->save($_FILES[$this->testFile]);
         $this->assertTrue(file_exists('uploads/test.txt'));
@@ -57,10 +56,9 @@ class FileTest extends TestCase
     /**
      * Test get file content.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testGetFileContent()
+    public function testGetFileContent(): void
     {
         $this->assertEquals(
             'My Book',
@@ -71,10 +69,9 @@ class FileTest extends TestCase
     /**
      * Test check if file exists in the storage.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testCheckIfFileExistsInTheStorage()
+    public function testCheckIfFileExistsInTheStorage(): void
     {
         $this->assertTrue($this->file->has('book.txt'));
     }
@@ -82,10 +79,9 @@ class FileTest extends TestCase
     /**
      * Test throws exception if invalid path was provided to the file service.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testThrowsExceptionIfInvalidPathWasProvidedToFileService()
+    public function testThrowsIfInvalidPathWasProvidedToFileService(): void
     {
         $this->expectException(InvalidArgumentException::class);
 
@@ -95,10 +91,9 @@ class FileTest extends TestCase
     /**
      * Test throws exception if invalid file was provided for save.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testThrowsExceptionIfInvalidFileWasProvidedForSave()
+    public function testThrowsExceptionIfInvalidFileWasProvidedForSave(): void
     {
         $this->expectException(PathNotFoundException::class);
         $this->file->save([
@@ -112,10 +107,9 @@ class FileTest extends TestCase
     /**
      * Test throws exception if no file was provided for save.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testThrowsExceptionIfNoFileWasProvidedForSave()
+    public function testThrowsExceptionIfNoFileWasProvidedForSave(): void
     {
         $this->expectException(InvalidArgumentException::class);
         $this->file->save(null);
@@ -124,10 +118,9 @@ class FileTest extends TestCase
     /**
      * Test throws exception if file could not be saved.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testThrowsExceptionIfFileCouldNotBeSaved()
+    public function testThrowsExceptionIfFileCouldNotBeSaved(): void
     {
         $this->expectException(InvalidArgumentException::class);
 
@@ -137,10 +130,9 @@ class FileTest extends TestCase
     /**
      * Test throws exception if trying to get content of non exists file.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testThrowsExceptionIfTryingToGetContentOfNonExistsFile()
+    public function testThrowsIfTryingToGetContentOfNonExistsFile(): void
     {
         $this->expectException(PathNotFoundException::class);
 

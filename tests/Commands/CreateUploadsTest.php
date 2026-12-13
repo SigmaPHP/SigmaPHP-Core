@@ -11,10 +11,9 @@ class CreateUploadsTest extends CommandTestCase
     /**
      * Test command execution.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testCommandExecution()
+    public function testCommandExecution(): void
     {
         $command = $this->commandFactory(CreateUploads::class);
 
@@ -31,10 +30,9 @@ class CreateUploadsTest extends CommandTestCase
     /**
      * Test uploads won't be created if already exists.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testUploadsWillNotBeCreatedIfAlreadyExists()
+    public function testUploadsWillNotBeCreatedIfAlreadyExists(): void
     {
         $targetPath = 'public/uploads';
 

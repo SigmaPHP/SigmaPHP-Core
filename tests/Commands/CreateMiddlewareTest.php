@@ -11,10 +11,9 @@ class CreateMiddlewareTest extends CommandTestCase
     /**
      * Test command execution.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testCommandExecution()
+    public function testCommandExecution(): void
     {
         $targetPath = 'middlewares/AuthMiddleware.php';
 
@@ -30,10 +29,9 @@ class CreateMiddlewareTest extends CommandTestCase
     /**
      * Test middleware won't be created if already exists.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testMiddlewareWillNotBeCreatedIfAlreadyExists()
+    public function testMiddlewareWillNotBeCreatedIfAlreadyExists(): void
     {
         $targetPath = 'middlewares/AuthMiddleware.php';
 

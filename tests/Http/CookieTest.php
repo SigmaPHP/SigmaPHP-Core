@@ -27,10 +27,9 @@ class CookieTest extends TestCase
     /**
      * Test cookie is set.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testCookieIsSet()
+    public function testCookieIsSet(): void
     {
         $this->assertTrue($this->cookie->set('hello', 'world'));
     }
@@ -38,10 +37,9 @@ class CookieTest extends TestCase
     /**
      * Test throws exception if no name was provided to set cookie.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testThrowsExceptionIfNoNameWasProvidedToSetCookie()
+    public function testThrowsExceptionIfNoNameWasProvidedToSetCookie(): void
     {
         $this->expectException(\Exception::class);
         $this->cookie->set(null, 'world');
@@ -50,10 +48,9 @@ class CookieTest extends TestCase
     /**
      * Test throws exception if no value was provided to set cookie.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testThrowsExceptionIfNoValueWasProvidedToSetCookie()
+    public function testThrowsExceptionIfNoValueWasProvidedToSetCookie(): void
     {
         $this->expectException(\Exception::class);
         $this->cookie->set(null, 'world');
@@ -62,10 +59,9 @@ class CookieTest extends TestCase
     /**
      * Test get cookie.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testGetCookie()
+    public function testGetCookie(): void
     {
         $_COOKIE['hello'] = 'world';
 
@@ -75,10 +71,9 @@ class CookieTest extends TestCase
     /**
      * Test get cookie returns false if the name is null.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testGetCookieReturnsFalseIfTheNameIsNull()
+    public function testGetCookieReturnsFalseIfTheNameIsNull(): void
     {
         $this->assertFalse($this->cookie->get());
     }
@@ -86,10 +81,9 @@ class CookieTest extends TestCase
     /**
      * Test get cookie returns false if the cookie does not exist.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testGetCookieReturnsFalseIfTheCookieDoesNotExist()
+    public function testGetCookieReturnsFalseIfTheCookieDoesNotExist(): void
     {
         $this->assertFalse($this->cookie->get('foo'));
     }
@@ -97,10 +91,9 @@ class CookieTest extends TestCase
     /**
      * Test delete cookie.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testDeleteCookie()
+    public function testDeleteCookie(): void
     {
         $_COOKIE['hello'] = 'world';
 
@@ -110,10 +103,9 @@ class CookieTest extends TestCase
     /**
      * Test delete cookie returns false if the name is null.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testDeleteCookieReturnsFalseIfTheNameIsNull()
+    public function testDeleteCookieReturnsFalseIfTheNameIsNull(): void
     {
         $this->assertFalse($this->cookie->delete());
     }
@@ -121,10 +113,9 @@ class CookieTest extends TestCase
     /**
      * Test delete cookie returns false if the cookie does not exist.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testDeleteCookieReturnsFalseIfTheCookieDoesNotExist()
+    public function testDeleteCookieReturnsFalseIfTheCookieDoesNotExist(): void
     {
         $this->assertFalse($this->cookie->delete('foo'));
     }
@@ -132,10 +123,9 @@ class CookieTest extends TestCase
     /**
      * Test has cookie.
      *
-     * @runInSeparateProcess
      * @return void
      */
-    public function testHasCookie()
+    public function testHasCookie(): void
     {
         $_COOKIE['hello'] = 'world';
 
