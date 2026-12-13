@@ -2,10 +2,12 @@
 
 namespace SigmaPHP\Core\App;
 
-use SigmaPHP\Core\Interfaces\App\KernelInterface;
-use SigmaPHP\Container\Container;
-use SigmaPHP\Core\Config\Config;
 use EnvParser\Parser;
+use SigmaPHP\Core\Config\Config;
+use SigmaPHP\Container\Container;
+use SigmaPHP\Core\Events\KernelBoot;
+use SigmaPHP\Core\Events\KernelShutdown;
+use SigmaPHP\Core\Interfaces\App\KernelInterface;
 use SigmaPHP\Core\Exceptions\PathNotFoundException;
 
 /**
@@ -63,7 +65,7 @@ class Kernel implements KernelInterface
      *
      * @return Container
      */
-    final public static function getContainer()
+    public static function getContainer()
     {
         return !is_null(self::$container) ?
             self::$container :
@@ -75,9 +77,17 @@ class Kernel implements KernelInterface
      *
      * @return void
      */
-    final public function init()
+    public function init()
     {
+        // fire Kernel boot event
+        self::$container->get('dispatcher')->dispatch(new KernelBoot($this));
+
         // run the app
         self::$container->get('router')->start();
+
+        // fire Kernel shutdown event
+        self::$container->get('dispatcher')->dispatch(
+            new KernelShutdown($this)
+        );
     }
 }

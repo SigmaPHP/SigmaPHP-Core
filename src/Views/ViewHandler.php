@@ -2,9 +2,8 @@
 
 namespace SigmaPHP\Core\Views;
 
+use SigmaPHP\Core\Events\BeforeRender;
 use SigmaPHP\Core\Interfaces\Views\ViewHandlerInterface;
-use SigmaPHP\Core\Exceptions\HttpException;
-use SigmaPHP\Filesystem\Filesystem;
 use SigmaPHP\Template\Engine;
 
 /**
@@ -13,7 +12,7 @@ use SigmaPHP\Template\Engine;
 class ViewHandler implements ViewHandlerInterface
 {
     /**
-     * @var SigmaPHP\Template\Engine $templateEngine
+     * @var Engine $templateEngine
      */
     private $templateEngine;
 
@@ -84,6 +83,13 @@ class ViewHandler implements ViewHandlerInterface
             $this->templateEngine->registerCustomDirective($name, $callback);
         }
 
+        // fire before render event
+        container('dispatcher')->dispatch(new BeforeRender(
+            $this->templateEngine,
+            $templateName,
+            $variables
+        ));
+
         return $this->templateEngine->render($templateName, $variables);
     }
 
@@ -95,7 +101,7 @@ class ViewHandler implements ViewHandlerInterface
      */
     public function templateExists($templateName)
     {
-        return (new Filesystem())->exists(
+        return container('filesystem')->exists(
             concatPath(
                 config('app.views_path'), str_replace('.', '/', $templateName)
             )

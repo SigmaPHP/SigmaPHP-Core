@@ -105,7 +105,9 @@ abstract class CoreCommand extends Command
             return;
         }
 
-        $namespace = createNamespace(trim(str_replace(rootPath(), '', $path), DIRECTORY_SEPARATOR));
+        $namespace = createNamespace(
+            trim(str_replace(rootPath(), '', $path), DIRECTORY_SEPARATOR)
+        );
 
         $content = $noContent ? '' : str_replace(
             ['$className', '$namespace'],

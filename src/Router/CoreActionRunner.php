@@ -2,12 +2,15 @@
 
 namespace SigmaPHP\Core\Router;
 
+use SigmaPHP\Core\Events\ActionExecution;
+use SigmaPHP\Core\Events\ExceptionCaught;
 use SigmaPHP\Core\Http\Session;
 use SigmaPHP\Router\Interfaces\RunnerInterface;
 use SigmaPHP\Core\Exceptions\InvalidActionException;
 use SigmaPHP\Router\Exceptions\ActionNotFoundException;
 use SigmaPHP\Router\Exceptions\ControllerNotFoundException;
 use SigmaPHP\Core\Router\ExceptionHandler;
+use SigmaPHP\Core\Events\RouteMatch;
 
 /**
  * SigmaPHP-Core Action Runner
@@ -23,6 +26,9 @@ class CoreActionRunner implements RunnerInterface
     public function execute($route)
     {
         try {
+            // fire route match event
+            container('dispatcher')->dispatch(new RouteMatch($route));
+
             // start output buffer
             ob_start();
 
@@ -37,6 +43,13 @@ class CoreActionRunner implements RunnerInterface
                         The action {$route['action']} is not found
                     ");
                 }
+
+                // fire action execution event
+                container('dispatcher')->dispatch(new ActionExecution(
+                    '',
+                    $route['action'],
+                    $route['parameters']
+                ));
 
                 $return = call_user_func(
                     $route['action'],
@@ -109,6 +122,13 @@ class CoreActionRunner implements RunnerInterface
                     }
                 }
 
+                // fire action execution event
+                container('dispatcher')->dispatch(new ActionExecution(
+                    $route['controller'],
+                    $route['action'],
+                    $arguments
+                ));
+
                 // if the parameter is a class , the container will take care
                 // otherwise we prepare all the primitive parameters in the
                 // $arguments and then pass it
@@ -117,20 +137,19 @@ class CoreActionRunner implements RunnerInterface
                     $route['action'],
                     $arguments
                 );
+            }
 
-
-                // here we check if the action returned object of type Response
-                // if not we throw the following exception
-                //
-                // Please note : currently $return might looks meaningless , but
-                // in future when the architecture will be revamped , this
-                // variable will play key role !!
-                if (!($return instanceof \SigmaPHP\Core\Http\Response)) {
-                    throw new InvalidActionException(
-                        "The action '{$route['action']}' " .
-                        "doesn't return valid Response !"
-                    );
-                }
+            // here we check if the action returned object of type Response
+            // if not we throw the following exception
+            //
+            // Please note : currently $return might looks meaningless , but
+            // in future when the architecture will be revamped , this
+            // variable will play key role !!
+            if (!($return instanceof \SigmaPHP\Core\Http\Response)) {
+                throw new InvalidActionException(
+                    "The action '{$route['action']}' " .
+                    "doesn't return valid Response !"
+                );
             }
 
             // clear whatever was sent
@@ -142,6 +161,9 @@ class CoreActionRunner implements RunnerInterface
             if (ob_get_length() !== false) {
                 ob_end_clean();
             }
+
+            // fire exception caught event
+            container('dispatcher')->dispatch(new ExceptionCaught($t));
 
             return ExceptionHandler::handle($t);
         }

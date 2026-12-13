@@ -5,7 +5,8 @@ namespace SigmaPHP\Core\App;
 use SigmaPHP\Console\App;
 use SigmaPHP\Console\DataType;
 use SigmaPHP\Console\Option;
-use SigmaPHP\Filesystem\Filesystem;
+use SigmaPHP\Core\Events\ConsoleFinish;
+use SigmaPHP\Core\Events\ConsoleStart;
 
 /**
  * Console Class
@@ -81,6 +82,13 @@ class Console
             }
         }
 
+        // fire Console app start event
+        container('dispatcher')->dispatch(new ConsoleStart($app));
+
+        // start console app execution cycle
         $app->run();
+
+        // fire Console app finish event
+        container('dispatcher')->dispatch(new ConsoleFinish($app));
     }
 }
