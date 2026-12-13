@@ -46,28 +46,11 @@ jobs:
 
       - name: Write phpunit.xml
         run: |
-          cat > phpunit.xml << 'EOF'
-          <?xml version="1.0" encoding="UTF-8" ?>
-          <phpunit bootstrap="tests/bootstrap.php" colors="true">
-              <testsuites>
-                  <testsuite name="SigmaPHP-Core Unit Tests">
-                      <directory>tests/</directory>
-                  </testsuite>
-              </testsuites>
-
-              <php>
-                  <var name="DB_HOST" value="127.0.0.1" />
-                  <var name="DB_USER" value="root" />
-                  <var name="DB_PASS" value="root" />
-                  <var name="DB_NAME" value="db_test" />
-                  <var name="DB_PORT" value="3306" />
-              </php>
-
-              <extensions>
-                  <extension class="GlobalHooks" />
-              </extensions>
-          </phpunit>
-          EOF
+          if [[ "${{ matrix.php }}" == "8.0" ]]; then
+            cp phpunit9.xml.dist phpunit.xml
+          else
+            cp phpunit11.xml.dist phpunit.xml
+          fi
 
       - name: Run Test Cases
         run: |
