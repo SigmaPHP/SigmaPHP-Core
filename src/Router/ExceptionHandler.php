@@ -115,7 +115,7 @@ class ExceptionHandler implements ExceptionHandlerInterface
         foreach ($files as $i => $file) {
             $traces[] = [
                 'file' => $file,
-                'class' => $classes[$i],
+                'class' => isset($classes[$i]) ? $classes[$i] : '',
             ];
         }
 

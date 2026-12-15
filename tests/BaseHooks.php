@@ -101,6 +101,7 @@ abstract class BaseHooks
                     \SigmaPHP\Core\Providers\DBServiceProvider::class,
                     \SigmaPHP\Core\Providers\HTTPServiceProvider::class,
                     \SigmaPHP\Core\Providers\FilesystemServiceProvider::class,
+                \SigmaPHP\Core\Providers\EventDispatcherServiceProvider::class,
                 ];
                 CONFIG
             );
@@ -148,7 +149,7 @@ abstract class BaseHooks
                  <?php return [
                     [
                         'path' => '/test',
-                        'name' => 'test',
+                        'action' => 'test',
                     ],
                     [
                         'name' => 'home',
