@@ -67,6 +67,8 @@ class GlobalHooks extends BaseHooks implements Extension
         $this->createProviders();
         $this->createPublic();
         $this->createCommands();
+        $this->createEvents();
+        $this->createListeners();
 
         // create and initialize new Kernel instance
         new \SigmaPHP\Core\App\Kernel();
@@ -89,5 +91,7 @@ class GlobalHooks extends BaseHooks implements Extension
         $this->removeProviders();
         $this->removePublic();
         $this->removeCommands();
+        $this->removeEvents();
+        $this->removeListeners();
     }
 }

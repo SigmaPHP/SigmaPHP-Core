@@ -1,0 +1,11 @@
+<?php
+
+namespace $namespace;
+
+use SigmaPHP\Events\Event;
+
+class $className extends Event
+{
+    //
+}
+

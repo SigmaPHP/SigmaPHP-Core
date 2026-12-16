@@ -29,6 +29,8 @@ class GlobalHooksLegacy extends BaseHooks implements
         $this->createProviders();
         $this->createPublic();
         $this->createCommands();
+        $this->createEvents();
+        $this->createListeners();
 
         // create and initialize new Kernel instance
         new \SigmaPHP\Core\App\Kernel();
@@ -51,5 +53,7 @@ class GlobalHooksLegacy extends BaseHooks implements
         $this->removeProviders();
         $this->removePublic();
         $this->removeCommands();
+        $this->removeEvents();
+        $this->removeListeners();
     }
 }

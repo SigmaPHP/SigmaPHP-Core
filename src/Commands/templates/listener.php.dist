@@ -1,0 +1,19 @@
+<?php
+
+namespace $namespace;
+
+use SigmaPHP\Events\Interfaces\ListenerInterface;
+
+class $className implements ListenerInterface
+{
+    /**
+     * Process a listener.
+     *
+     * @param object $event
+     * @return void
+     */
+    public function handle(object $event) : void
+    {
+        //
+    }
+}

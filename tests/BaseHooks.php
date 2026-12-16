@@ -53,6 +53,8 @@ abstract class BaseHooks
                     "middlewares_path" => "middlewares/",
                     "providers_path" => "providers/",
                     "commands_path" => "commands/",
+                    "events_path" => "events/",
+                    "listeners_path" => "listeners/",
                     "views_path" => "templates/",
                     "cache_path" => "cache/",
                     "routes_path" => "routes/",
@@ -149,6 +151,7 @@ abstract class BaseHooks
                  <?php return [
                     [
                         'path' => '/test',
+                        'name' => 'test',
                         'action' => 'test',
                     ],
                     [
@@ -305,6 +308,30 @@ abstract class BaseHooks
     {
         if (!is_dir('commands')) {
             mkdir('commands');
+        }
+    }
+
+    /**
+     * Create dummy events directory.
+     *
+     * @return void
+     */
+    public function createEvents(): void
+    {
+        if (!is_dir('events')) {
+            mkdir('events');
+        }
+    }
+
+    /**
+     * Create dummy listeners directory.
+     *
+     * @return void
+     */
+    public function createListeners(): void
+    {
+        if (!is_dir('listeners')) {
+            mkdir('listeners');
         }
     }
 
@@ -497,6 +524,30 @@ abstract class BaseHooks
 
         if (is_dir('commands')) {
             rmdir('commands');
+        }
+    }
+
+    /**
+     * Remove the dummy events directory.
+     *
+     * @return void
+     */
+    public function removeEvents(): void
+    {
+        if (is_dir('events')) {
+            rmdir('events');
+        }
+    }
+
+    /**
+     * Remove the dummy listeners directory.
+     *
+     * @return void
+     */
+    public function removeListeners(): void
+    {
+        if (is_dir('listeners')) {
+            rmdir('listeners');
         }
     }
 }
