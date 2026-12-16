@@ -31,8 +31,6 @@ class EventDispatcherServiceProvider implements ServiceProviderInterface
      */
     public function register(Container $container)
     {
-        $container->set('dispatcher', function (Container $container) {
-            return (new Dispatcher());
-        });
+        $container->set('dispatcher', (new Dispatcher()));
     }
 }
