@@ -22,7 +22,7 @@ class ListRoutesTest extends CommandTestCase
         $command->execute();
 
         $this->expectOutputString(
-            file_get_contents(__DIR__ . '/list_routes.output'),
+            file_get_contents(__DIR__ . '/output/list_routes'),
         );
     }
 }
