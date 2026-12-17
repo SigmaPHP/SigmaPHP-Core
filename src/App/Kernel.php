@@ -18,7 +18,7 @@ class Kernel implements KernelInterface
     /**
      * @var string framework version
      */
-    const SIGMAPHP_FRAMEWORK_VERSION = '0.1.10';
+    const SIGMAPHP_FRAMEWORK_VERSION = '0.1.11';
 
     /**
      * @var Container $container
