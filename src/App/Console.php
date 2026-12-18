@@ -49,6 +49,8 @@ class Console
                 'controller.php',
                 'middleware.php',
                 'service_provider.php',
+                'event.php',
+                'listener.php',
             ]
         );
 
