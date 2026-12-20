@@ -2,15 +2,19 @@
     "name": "sigmaphp/sigmaphp-core",
     "description": "SigmaPHP Framework Core Components",
 	"keywords": ["SigmaPHP", "framework", "php"],
-    "homepage": "https://github.com/SigmaPHP/SigmaPHP-Core",
+    "homepage": "https://www.sigmaphp.com",
     "type": "library",
 	"license": "MIT",
     "authors": [
         {
             "name": "Mohamed Yousef",
-            "email": "engineer.mohamed.yossef@gmail.com"
+            "email": "mohamed.yousef@sigmaphp.com"
         }
     ],
+    "support": {
+        "source": "https://github.com/SigmaPHP/SigmaPHP-Core",
+        "issues": "https://github.com/SigmaPHP/SigmaPHP-Core/issues"
+    },
     "autoload": {
         "psr-4": {
             "SigmaPHP\\Core\\": "src/"
