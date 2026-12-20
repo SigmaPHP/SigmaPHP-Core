@@ -29,7 +29,7 @@ class ExceptionCaught extends Event
      *
      * @return \Throwable
      */
-    public function getApp(): \Throwable
+    public function getException(): \Throwable
     {
         return $this->exception;
     }
