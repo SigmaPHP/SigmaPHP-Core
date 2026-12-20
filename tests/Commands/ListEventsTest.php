@@ -23,6 +23,11 @@ class ListEventsTest extends CommandTestCase
             5
         );
 
+        container('dispatcher')->addListener(
+            KernelBoot::class,
+            function ($obj) { echo "KernelBoot event was dispatched"; },
+        );
+
         $command = $this->commandFactory(ListEvents::class);
 
         $this->ioHandler->setOutputStream(fopen('php://output', 'r+'));

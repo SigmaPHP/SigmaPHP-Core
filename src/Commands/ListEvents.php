@@ -31,7 +31,9 @@ class ListEvents extends Command
         $header = ['Event', 'Listener', 'Priority'];
         $currentEvent = '';
 
-        foreach (container('dispatcher')->getListeners() as $event => $listeners) {
+        foreach (container('dispatcher')->getListeners() as
+            $event => $listeners
+        ) {
             foreach ($listeners as $listener) {
                 $row = [' ', ' ', ' '];
 
@@ -41,7 +43,9 @@ class ListEvents extends Command
                 }
 
                 // listener
-                $row[1] = $listener['callback'];
+                $row[1] = is_string($listener['callback']) ?
+                    $listener['callback'] :
+                    "Closure";
 
                 // priority
                 $row[2] = $listener['priority'];

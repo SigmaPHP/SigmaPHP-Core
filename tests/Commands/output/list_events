@@ -2,4 +2,5 @@
 | Event                           | Listener                                 | Priority |
 -----------------------------------------------------------------------------------------
 | SigmaPHP\Core\Events\KernelBoot | SigmaPHP\Core\Tests\Events\DummyListener | 5        |
+|                                 | Closure                                  | 0        |
 -----------------------------------------------------------------------------------------
